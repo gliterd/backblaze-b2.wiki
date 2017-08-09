@@ -14,7 +14,7 @@ use BackblazeB2\Bucket;
 
 $client = new Client('accountId', 'applicationKey');
 ```
-// Returns a Bucket object.
+#### Returns a Bucket object.
 ``` php
 $bucket = $client->createBucket([
     'BucketName' => 'my-special-bucket',

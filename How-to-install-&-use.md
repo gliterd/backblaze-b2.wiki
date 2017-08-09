@@ -14,7 +14,7 @@ use BackblazeB2\Bucket;
 
 $client = new Client('accountId', 'applicationKey');
 ```
-#### Returns a Bucket object.
+#### Returns a bucket details
 ``` php
 $bucket = $client->createBucket([
     'BucketName' => 'my-special-bucket',
@@ -22,7 +22,7 @@ $bucket = $client->createBucket([
 ]);
 ```
 
-// Change the bucket to private. Also returns a Bucket object.
+#### Change the bucket Type
 ``` php
 $updatedBucket = $client->updateBucket([
     'BucketId' => $bucket->getId(),
@@ -30,18 +30,18 @@ $updatedBucket = $client->updateBucket([
 ]);
 ```
 
-// Retrieve an array of Bucket objects on your account.
+#### List all buckets
 ``` php
 $buckets = $client->listBuckets();
 ```
-// Delete a bucket.
+#### Delete a bucket
 ``` php
 $client->deleteBucket([
     'BucketId' => 'YOUR_BUCKET_ID'
 ]);
 ```
 
-// Upload a file to a bucket. Returns a File object.
+#### File Upload
 ``` php
 $file = $client->upload([
     'BucketName' => 'my-special-bucket',
@@ -53,7 +53,7 @@ $file = $client->upload([
 ]);
 ```
 
-// Download a file from a bucket. Returns the file content.
+#### File Download
 ``` php
 $fileContent = $client->download([
     'FileId' => $file->getId()
@@ -67,7 +67,7 @@ $fileContent = $client->download([
 ]);
 ```
 
-// Delete a file from a bucket. Returns true or false.
+#### File Delete
 ``` php
 $fileDelete = $client->deleteFile([
     'FileId' => $file->getId()
@@ -76,9 +76,9 @@ $fileDelete = $client->deleteFile([
     // 'BucketName' => 'my-special-bucket',
     // 'FileName' => 'path/to/file'
 ]);
-
 ```
-// Retrieve an array of file objects from a bucket.
+
+#### List all files
 ``` php
 $fileList = $client->listFiles([
     'BucketId' => 'YOUR_BUCKET_ID'
